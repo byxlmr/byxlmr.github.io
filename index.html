@@ -1,46 +1,533 @@
+```html
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XLMR — byxlmr</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+
+  <title>XLMR | Stellar Digital Asset</title>
+  <meta name="description" content="Discover XLMR, a digital asset issued on the Stellar blockchain. Official XLMR project information.">
+
+  <link rel="icon" type="image/png" href="./logo.png">
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080d1b;
+      color: #f4f7ff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .background-glow {
+      position: fixed;
+      width: 550px;
+      height: 550px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: .16;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .glow-one {
+      background: #087cff;
+      top: -180px;
+      left: -180px;
+    }
+
+    .glow-two {
+      background: #00e5c3;
+      right: -220px;
+      top: 350px;
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(8,13,27,.8);
+      backdrop-filter: blur(15px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      color: #b9c5d9;
+    }
+
+    nav a:hover {
+      color: #39e8d0;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: 1px solid #33415b;
+      color: white;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 690px;
+      padding: 90px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
     }
-    .card {
-      background: #1e293b;
-      padding: 32px;
-      border-radius: 16px;
-      max-width: 420px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+    .status {
+      border: 1px solid rgba(57,232,208,.35);
+      color: #49e9d2;
+      background: rgba(57,232,208,.07);
+      padding: 9px 17px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      margin-bottom: 30px;
     }
-    img {
-      width: 128px;
-      height: 128px;
+
+    .hero-logo {
+      width: 145px;
+      height: 145px;
       border-radius: 50%;
-      margin-bottom: 16px;
+      object-fit: cover;
+      box-shadow: 0 0 55px rgba(0,190,255,.24);
+      margin-bottom: 25px;
+      animation: float 4s ease-in-out infinite;
     }
-    a {
-      color: #38bdf8;
-      text-decoration: none;
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(65px, 12vw, 112px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      background: linear-gradient(100deg, #ffffff, #58d9ff, #40e8c8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #aab8ce;
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 20px auto 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .button {
+      padding: 15px 25px;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .25s;
+      display: inline-block;
+    }
+
+    .button-primary {
+      color: #06121d;
+      background: linear-gradient(100deg, #4edfff, #43e6c4);
+    }
+
+    .button-secondary {
+      border: 1px solid #3a4963;
+      color: #e4edff;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(42,201,235,.2);
+    }
+
+    section {
+      padding: 85px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 35px;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #8999b2;
+      margin-bottom: 45px;
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #141e32, #0e1728);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 17px;
+      padding: 30px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(57,232,208,.4);
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #96a6bf;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .supply {
+      font-size: clamp(20px, 3vw, 29px);
+      color: #4de5d0;
+      font-weight: 800;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .about-box {
+      max-width: 900px;
+      margin: auto;
+      padding: 45px;
+      text-align: center;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(22,48,76,.8), rgba(12,27,44,.8));
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .about-box p {
+      color: #b0bfd4;
+      line-height: 2;
+      font-size: 16px;
+    }
+
+    .network-label {
+      display: inline-block;
+      color: #4de5d0;
+      background: rgba(57,232,208,.08);
+      padding: 8px 15px;
+      border-radius: 30px;
+      margin-top: 22px;
+      font-size: 13px;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      color: #77869e;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      line-height: 2;
+    }
+
+    footer strong {
+      color: #4de5d0;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        padding: 17px 5%;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101a2d;
+        flex-direction: column;
+        gap: 22px;
+        border-bottom: 1px solid #26344b;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 620px;
+        padding: 70px 20px;
+      }
+
+      .hero-logo {
+        width: 115px;
+        height: 115px;
+      }
+
+      .hero h1 {
+        letter-spacing: 4px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+
+      .about-box {
+        padding: 30px 22px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="card">
-    <img src="./logo.png" alt="XLMR Logo" />
-    <h1>XLMR</h1>
-    <p>Official asset information page on the Stellar network.</p>
-    <p><a href="./.well-known/stellar.toml">stellar.toml dosyasını görüntüle</a></p>
-  </div>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header>
+    <a href="#home" class="brand">
+      <img src="./logo.png" alt="XLMR">
+      XLMR
+    </a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About XLMR</a>
+      <a href="#token">Token Details</a>
+      <a href="#links">Resources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+
+      <div class="status">✦ STELLAR BLOCKCHAIN DIGITAL ASSET</div>
+
+      <img class="hero-logo" src="./logo.png" alt="XLMR Token Logo">
+
+      <h1>XLMR</h1>
+
+      <p>
+        A digital asset issued on the Stellar blockchain.
+        Discover the official XLMR project information and token details.
+      </p>
+
+      <div class="buttons">
+        <a class="button button-primary" href="#token">Explore XLMR</a>
+        <a class="button button-secondary" href="./.well-known/stellar.toml">
+          Official Stellar TOML ↗
+        </a>
+      </div>
+
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About XLMR</h2>
+      <p class="section-subtitle">
+        Official information about the XLMR digital asset.
+      </p>
+
+      <div class="about-box">
+        <p>
+          XLMR is a digital asset issued on the Stellar blockchain.
+          This website serves as an official information point for
+          the XLMR asset, providing its basic details and network references.
+        </p>
+        <div class="network-label">● Stellar Network</div>
+      </div>
+    </section>
+
+    <section id="token">
+      <h2 class="section-title">Token Information</h2>
+      <p class="section-subtitle">
+        Key information about the XLMR asset.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-icon">◈</div>
+          <h3>Token Symbol</h3>
+          <div class="supply">XLMR</div>
+          <p>Official asset code.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">◎</div>
+          <h3>Blockchain</h3>
+          <div class="supply">Stellar</div>
+          <p>Issued on the Stellar blockchain network.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✧</div>
+          <h3>Declared Total Supply</h3>
+          <div class="supply" id="supply">899,877,955,900</div>
+          <p>XLMR — declared supply information, not a live blockchain balance.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="links">
+      <h2 class="section-title">Official Resources</h2>
+      <p class="section-subtitle">
+        Explore the XLMR project and Stellar network.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="card-icon">📄</div>
+          <h3>Stellar TOML</h3>
+          <p>View the official asset metadata file.</p>
+          <div class="links">
+            <a class="button button-primary" href="./.well-known/stellar.toml">
+              View TOML ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3>Stellar Expert</h3>
+          <p>Explore the Stellar network and its assets.</p>
+          <div class="links">
+            <a class="button button-secondary" href="https://stellar.expert/" target="_blank" rel="noopener noreferrer">
+              Open Explorer ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💠</div>
+          <h3>LOBSTR</h3>
+          <p>Visit the LOBSTR wallet platform.</p>
+          <div class="links">
+            <a class="button button-secondary" href="https://lobstr.co/" target="_blank" rel="noopener noreferrer">
+              Visit LOBSTR ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>XLMR</strong> — Official Project Information</p>
+    <p>Built on the Stellar blockchain.</p>
+    <p>© <span id="year"></span> XLMR. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navigation = document.getElementById("navigation");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
+```
