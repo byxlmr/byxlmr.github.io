@@ -9,6 +9,7 @@ ACCOUNTS = [
 [DOCUMENTATION]
 ORG_NAME = "XLMR"
 ORG_URL = "https://byxlmr.github.io"
+ORG_LOGO = "https://byxlmr.github.io/logo.png"
 ORG_DESCRIPTION = "The XLMR asset created on the Stellar network."
 
 [[CURRENCIES]]
