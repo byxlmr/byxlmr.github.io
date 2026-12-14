@@ -19,4 +19,5 @@ display_decimals = 7
 name = "XLMR"
 desc = "Official definition of the XLMR token"
 conditions = "It has been issued via an issuer account with a fixed supply."
+fixed_number = 899877955900
 image = "https://byxlmr.github.io/logo.png"
