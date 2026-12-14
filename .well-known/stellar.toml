@@ -1,0 +1,22 @@
+VERSION = "2.0.0"
+NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"
+
+ACCOUNTS = [
+  "GAU2XQF54XMQ2U75WRIXOOYV7KGMY5QYQQHSGCXTJWFPWSGGQYFIIG2M",
+  "GAMT6NUQUHQ2ZMV7KPCGHXSNJNKIT4IBE55W6ANOIKFSZAM4H52L5YIE"
+]
+
+[DOCUMENTATION]
+ORG_NAME = "XLMR"
+ORG_URL = "https://byxlmr.github.io"
+ORG_DESCRIPTION = "Stellar ağı üzerinde oluşturulan XLMR varlığı."
+
+[[CURRENCIES]]
+code = "XLMR"
+issuer = "GAU2XQF54XMQ2U75WRIXOOYV7KGMY5QYQQHSGCXTJWFPWSGGQYFIIG2M"
+display_decimals = 7
+name = "XLMR"
+desc = "XLMR token resmi tanımı"
+conditions = "Sabit arzlı ihraççı hesabı üzerinden ihraç edilmiştir."
+image = "https://byxlmr.github.io/logo.png"
+is_asset_anchored = false
