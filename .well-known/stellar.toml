@@ -9,14 +9,14 @@ ACCOUNTS = [
 [DOCUMENTATION]
 ORG_NAME = "XLMR"
 ORG_URL = "https://byxlmr.github.io"
-ORG_DESCRIPTION = "Stellar ağı üzerinde oluşturulan XLMR varlığı."
+ORG_DESCRIPTION = "The XLMR asset created on the Stellar network."
 
 [[CURRENCIES]]
 code = "XLMR"
 issuer = "GAU2XQF54XMQ2U75WRIXOOYV7KGMY5QYQQHSGCXTJWFPWSGGQYFIIG2M"
 display_decimals = 7
 name = "XLMR"
-desc = "XLMR token resmi tanımı"
-conditions = "Sabit arzlı ihraççı hesabı üzerinden ihraç edilmiştir."
+desc = "Official definition of the XLMR token"
+conditions = "It has been issued via an issuer account with a fixed supply."
 image = "https://byxlmr.github.io/logo.png"
 is_asset_anchored = false
