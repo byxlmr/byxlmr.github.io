@@ -19,4 +19,3 @@ name = "XLMR"
 desc = "Official definition of the XLMR token"
 conditions = "It has been issued via an issuer account with a fixed supply."
 image = "https://byxlmr.github.io/logo.png"
-is_asset_anchored = false
