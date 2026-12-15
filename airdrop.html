@@ -47,4 +47,6 @@ const {error}=await db.from('xlmr_applications').insert(row);
 if(error){msg.textContent=error.code==='23505'?'Bu cüzdan adresiyle daha önce başvuru yapılmış.':error.message;msg.className='err'}else{form.reset();msg.textContent='Başvurun alındı. Kontrol sonrası durumun değerlendirilecek.';msg.className='ok'}
 btn.disabled=false;btn.textContent='Başvuruyu gönder';
 });
-</script></body></html>
+</script><script src="./language.js"></script>
+</body>
+</html>
