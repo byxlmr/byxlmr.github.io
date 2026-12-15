@@ -15,9 +15,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const db=supabase.createClient("https://brqksuvxsaeqonxfkhbh.supabase.co","sb_publishable_Ijwe740P2HA4aRxtJCNaew_b0jCGrf7");
 const form=document.getElementById('apply'),msg=document.getElementById('msg'),btn=document.getElementById('submit');
-const idea=document.getElementById('xlmrIdea'),ideaCount=document.getElementById('ideaCount');idea.addEventListener('input',()=>ideaCount.textContent=idea.value.length);
+const idea=document.getElementById('xlmrIdea'),ideaCount=document.getElementById('ideaCount');idea.addEventListener('input',()=>{ideaCount.textContent=idea.value.length;updateProgress()});
 const taskIds=['fx','tg','like','repost','visit'];
-function updateProgress(){const done=taskIds.filter(id=>document.getElementById(id).checked).length;document.getElementById('progressText').textContent=done+' / 5 tamamlandı';document.getElementById('progressFill').style.width=(done/5*100)+'%'}
+function updateProgress(){const done=taskIds.filter(id=>document.getElementById(id).checked).length+(idea.value.trim().length>=30?1:0);document.getElementById('progressText').textContent=done+' / 6 tamamlandı';document.getElementById('progressFill').style.width=(done/6*100)+'%'}
 taskIds.forEach(id=>document.getElementById(id).addEventListener('change',updateProgress));
 updateProgress();
 form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='';msg.className='';btn.disabled=true;btn.textContent='Gönderiliyor...';
