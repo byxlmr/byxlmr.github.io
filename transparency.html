@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>XLMR | Transparency Center</title>
+<meta name="description" content="Explore publicly verifiable XLMR asset information and Stellar network activity.">
+<link rel="icon" href="./logo.png">
+<style>
+:root{--bg:#080d1b;--panel:#111c30;--cyan:#45e5df;--muted:#9aabc3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#f5f8ff;line-height:1.65}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+header{padding:18px 7%;border-bottom:1px solid #ffffff18;background:#080d1be8;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:21px;font-weight:900;letter-spacing:2px}
+.brand img{width:38px;height:38px;border-radius:50%}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#c5d1e2}
+main{max-width:1100px;margin:auto;padding:55px 22px 80px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:12px 0}
+.lead{max-width:760px;color:var(--muted);margin-bottom:28px}
+.notice{border:1px solid #45e5df55;background:#10283a;padding:16px 18px;border-radius:12px;color:#c8d9e9;margin:22px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 38px}
+.card{background:linear-gradient(145deg,#14223a,#0e1728);border:1px solid #ffffff15;border-radius:15px;padding:22px;min-width:0}
+.card h2{font-size:14px;color:#c5d2e5;margin-bottom:12px}
+.value{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--cyan);overflow-wrap:anywhere}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+section{margin-top:38px}
+h2.section-title{font-size:25px;margin-bottom:10px}
+.desc{color:var(--muted);font-size:14px;margin-bottom:18px}
+.panel{background:#111e32;border:1px solid #ffffff15;border-radius:15px;padding:22px;overflow-wrap:anywhere}
+.address{font-size:12px;color:#75e9e2;word-break:break-all}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;background:#1b3047;color:#eaffff;border:1px solid #45e5df66;border-radius:8px;padding:11px 15px;font-weight:bold;font-size:13px}
+.btn.primary{background:linear-gradient(100deg,#4bdfff,#45e5c2);color:#07131d;border:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #ffffff14}
+th{color:#9aabc3;font-weight:600}
+td{color:#e0e9f5}
+.status{color:#72edb2}
+footer{text-align:center;padding:30px 18px;border-top:1px solid #ffffff15;color:#8292aa;font-size:13px}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}nav{gap:13px}.grid{grid-template-columns:1fr}main{padding-top:38px}.panel{padding:16px}table{font-size:12px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html"><img src="./logo.png" alt="XLMR">XLMR</a>
+<nav><a href="./index.html">Home</a><a href="./airdrop.html">Community Rewards</a><a href="https://lobstr.co/trade/XLMR:GAU2XQF54XMQ2U75WRIXOOYV7KGMY5QYQQHSGCXTJWFPWSGGQYFIIG2M" target="_blank" rel="noopener">Trade</a></nav>
+</header>
+<main>
+<div class="eyebrow">PUBLIC INFORMATION · STELLAR MAINNET</div>
+<h1>XLMR Transparency Center</h1>
+<p class="lead">A single place to review XLMR asset details and publicly verifiable information from the Stellar network. Figures below are retrieved from Stellar Horizon and are not investment advice.</p>
+<div class="notice"><strong>Transparency promise:</strong> We will distinguish verified on-chain data from project plans and campaign information. We do not publish applicants' private details or claim that an application is a completed reward payment.</div>
+<div class="grid">
+<div class="card"><h2>NETWORK-REPORTED ASSET AMOUNT</h2><div class="value" id="supply">Loading…</div><p class="note">XLMR balances reported by Stellar Horizon. This is not a promise of fixed market value.</p></div>
+<div class="card"><h2>TRUSTLINE ACCOUNTS</h2><div class="value" id="holders">Loading…</div><p class="note">Accounts currently holding a trustline for this XLMR asset.</p></div>
+<div class="card"><h2>NETWORK STATUS</h2><div class="value status" id="networkStatus">Checking…</div><p class="note" id="updated">Waiting for Stellar data.</p></div>
+</div>
+<section>
+<h2 class="section-title">Verified asset identity</h2>
+<p class="desc">Check the asset code and issuer carefully before adding a trustline or making a transfer.</p>
+<div class="panel">
+<p><strong>Asset code:</strong> XLMR</p>
+<p style="margin-top:10px"><strong>Issuer account</strong></p>
+<p class="address" id="issuer">GAU2XQF54XMQ2U75WRIXOOYV7KGMY5QYQQHSGCXTJWFPWSGGQYFIIG2M</p>
+<div class="actions"><a class="btn primary" id="assetExplorer" target="_blank" rel="noopener">View XLMR on Stellar Expert ↗</a><a class="btn" href="./.well-known/stellar.toml">Official Stellar TOML ↗</a><button class="btn" id="copyIssuer" type="button">Copy issuer</button></div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Recent issuer payments</h2>
+<p class="desc">Recent outgoing XLMR payment operations found on the issuer account. These records are public blockchain activity; they are not automatically classified as campaign rewards.</p>
+<div class="panel">
+<div id="paymentsStatus" class="desc">Loading recent on-chain payments…</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Amount</th><th>Transaction</th></tr></thead><tbody id="payments"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Community campaign reporting</h2>
+<div class="panel">
+<p>Community reward applications are reviewed manually. An application marked pending or approved in the administration panel is not proof of an on-chain transfer.</p>
+<p style="margin-top:12px">Only a completed Stellar transaction can confirm that a payment was sent. Personal application details and wallet lists are kept out of this public page.</p>
+<p style="margin-top:12px">Campaign rules and application details: <a href="./airdrop.html">XLMR Community Rewards ↗</a></p>
+</div>
+</section>
+<section>
+<h2 class="section-title">Important information</h2>
+<div class="panel">
+<p>Displaying XLMR here does not guarantee market liquidity, buyers, sellers, a trading price, or future returns. Stellar DEX orders execute only when a compatible offer is available.</p>
+<p style="margin-top:12px">Always verify the issuer address. Never share a wallet secret key or recovery phrase with anyone.</p>
+</div>
+</section>
+</main>
+<footer><strong>XLMR</strong> · Public information from Stellar Mainnet<br><a href="./index.html">Return to official website</a></footer>
+<script>
+const ISSUER="GAU2XQF54XMQ2U75WRIXOOYV7KGMY5QYQQHSGCXTJWFPWSGGQYFIIG2M";
+const CODE="XLMR";
+const HORIZON="https://horizon.stellar.org";
+document.getElementById("assetExplorer").href="https://stellar.expert/explorer/public/asset/"+CODE+"-"+ISSUER;
+document.getElementById("copyIssuer").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(ISSUER);document.getElementById("copyIssuer").textContent="Copied";}catch{document.getElementById("copyIssuer").textContent="Copy unavailable";}});
+function fmt(v){return Number(v).toLocaleString("en-US",{maximumFractionDigits:7});}
+async function loadAsset(){
+ try{
+  const q=new URLSearchParams({asset_code:CODE,asset_issuer:ISSUER,limit:"1"});
+  const r=await fetch(HORIZON+"/assets?"+q.toString());
+  if(!r.ok)throw new Error("Horizon request failed");
+  const d=await r.json();const a=d._embedded?.records?.[0];if(!a)throw new Error("Asset not found");
+  document.getElementById("supply").textContent=fmt(a.amount);
+  document.getElementById("holders").textContent=Number(a.num_accounts).toLocaleString("en-US");
+  document.getElementById("networkStatus").textContent="Connected";
+  document.getElementById("updated").textContent="Last checked: "+new Date().toLocaleString();
+ }catch(e){
+  document.getElementById("supply").textContent="Unavailable";
+  document.getElementById("holders").textContent="Unavailable";
+  document.getElementById("networkStatus").textContent="Unavailable";
+  document.getElementById("updated").textContent="Could not retrieve live data. Refresh to try again.";
+ }
+}
+async function loadPayments(){
+ const body=document.getElementById("payments");const status=document.getElementById("paymentsStatus");
+ try{
+  const r=await fetch(HORIZON+"/accounts/"+ISSUER+"/payments?order=desc&limit=50");
+  if(!r.ok)throw new Error("Payment query failed");
+  const d=await r.json();
+  const rows=(d._embedded?.records||[]).filter(x=>x.type==="payment"&&x.from===ISSUER&&x.asset_code===CODE&&x.asset_issuer===ISSUER).slice(0,10);
+  body.innerHTML="";
+  if(!rows.length){body.innerHTML='<tr><td colspan="3">No outgoing XLMR payment records found in the latest 50 issuer payment operations.</td></tr>';status.textContent="Checked public issuer payment operations.";return;}
+  rows.forEach(x=>{
+   const tr=document.createElement("tr");
+   const date=document.createElement("td");date.textContent=new Date(x.created_at).toLocaleString();
+   const amount=document.createElement("td");amount.textContent=fmt(x.amount)+" XLMR";
+   const tx=document.createElement("td");const link=document.createElement("a");link.href="https://stellar.expert/explorer/public/tx/"+x.transaction_hash;link.target="_blank";link.rel="noopener";link.textContent="View transaction ↗";tx.appendChild(link);
+   tr.append(date,amount,tx);body.appendChild(tr);
+  });
+  status.textContent="Showing up to 10 matching outgoing XLMR payments from the latest 50 issuer payment operations. This list may not include older payments.";
+ }catch(e){body.innerHTML='<tr><td colspan="3">Payment history is temporarily unavailable.</td></tr>';status.textContent="Could not retrieve payment history from Stellar Horizon.";}
+}
+loadAsset();loadPayments();setInterval(loadAsset,60000);
+</script>
+</body>
+</html>
