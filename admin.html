@@ -16,4 +16,6 @@ async function update(id,values){const {error}=await db.from('xlmr_applications'
 document.getElementById('loginBtn').onclick=async()=>{msg.textContent='';const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value,password:document.getElementById('password').value});if(error){msg.textContent=error.message;return}await showPanel()};
 document.getElementById('logout').onclick=async()=>{await db.auth.signOut();panel.hidden=true;login.hidden=false};document.getElementById('refresh').onclick=load;
 db.auth.getSession().then(({data})=>{if(data.session)showPanel()});
-</script></body></html>
+</script><script src="./language.js"></script>
+</body>
+</html>
