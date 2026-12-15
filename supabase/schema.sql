@@ -11,6 +11,7 @@ create table if not exists public.xlmr_applications (
   wallet_address text not null unique,
   x_username text,
   telegram_username text,
+  xlmr_idea text not null check (length(trim(xlmr_idea)) >= 30 and length(xlmr_idea) <= 1500),
   task_follow_x boolean not null default false,
   task_join_telegram boolean not null default false,
   task_like_post boolean not null default false,
@@ -96,3 +97,8 @@ with check (public.is_xlmr_campaign_admin());
 -- Add the admin user only after creating that user in Supabase Authentication:
 -- insert into public.campaign_admins (user_id)
 -- values ('PASTE_AUTH_USER_UUID_HERE');
+
+
+-- Add the community idea field to an already-created campaign table.
+alter table public.xlmr_applications
+  add column if not exists xlmr_idea text;
