@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>XLMR Arcade | Treasure Hunt & Lucky Wheel</title>
+<meta name="description" content="Play the free XLMR Arcade demo: Treasure Hunt and Lucky Wheel. Virtual points only, no purchase or deposit.">
+<link rel="icon" href="./logo.png">
+<style>
+:root{--bg:#080d1b;--panel:#111c30;--cyan:#45e5df;--blue:#43aaff;--muted:#9aabc3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#12314b 0,transparent 35%),var(--bg);color:#f5f8ff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff16;background:#080d1be8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:20px}.brand img{width:38px;height:38px;border-radius:50%}nav{display:flex;gap:20px;color:#c2cee0;font-size:14px}
+main{max-width:1100px;margin:auto;padding:48px 20px 80px}.eyebrow{text-align:center;color:#7cf4e8;font-size:12px;letter-spacing:3px;font-weight:bold}.hero{text-align:center;margin:14px auto 34px}.hero h1{font-size:clamp(42px,8vw,76px);margin:10px 0;background:linear-gradient(100deg,#fff,#54d9ff,#45e5c2);color:transparent;background-clip:text}.hero p{max-width:690px;margin:auto;color:var(--muted);line-height:1.7}
+.notice{max-width:850px;margin:0 auto 28px;padding:14px 17px;border:1px solid #45e5df55;background:#45e5df0c;border-radius:12px;color:#cde7f0;font-size:13px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0 34px}.stat{background:#111c30;border:1px solid #ffffff16;padding:12px 20px;border-radius:12px;text-align:center;min-width:145px}.stat b{display:block;color:var(--cyan);font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.game{background:linear-gradient(145deg,#14243c,#0d1729);border:1px solid #ffffff18;border-radius:20px;padding:24px;min-width:0;box-shadow:0 16px 40px #0003}.game h2{margin:0 0 8px;font-size:24px}.game>p{color:var(--muted);font-size:13px;line-height:1.6;min-height:42px}.art{height:170px;display:grid;place-items:center;font-size:86px;text-shadow:0 0 30px #45e5df55}.action{border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:linear-gradient(100deg,#4bdfff,#45e5c2);color:#07131d;width:100%;transition:.2s}.action:hover:not(:disabled){transform:translateY(-2px)}.action:disabled{opacity:.4;cursor:not-allowed}.result{min-height:44px;margin-top:14px;padding:12px;border-radius:10px;background:#080f1e;color:#d6e6f4;text-align:center;font-size:14px;border:1px solid #ffffff12}.wheel-wrap{height:170px;display:grid;place-items:center}.wheel{width:154px;height:154px;border-radius:50%;border:8px solid #b8f7f2;box-shadow:0 0 28px #45e5df55;background:conic-gradient(#42d8d5 0 45deg,#173c5b 45deg 90deg,#e7bd5b 90deg 135deg,#173c5b 135deg 180deg,#42d8d5 180deg 225deg,#173c5b 225deg 270deg,#e7bd5b 270deg 315deg,#173c5b 315deg);position:relative;transition:transform 2.8s cubic-bezier(.12,.72,.12,1)}.wheel:after{content:"X";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#f3ffff;color:#092034;display:grid;place-items:center;font-weight:900;border:4px solid #1b5063}.pointer{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid #fff}
+.history{margin-top:24px;background:#101b2e;border:1px solid #ffffff14;border-radius:16px;padding:20px}.history h3{margin:0 0 12px}.history p{color:var(--muted);font-size:13px;line-height:1.6;margin:5px 0}.footer{text-align:center;color:#7789a5;font-size:12px;margin-top:35px;line-height:1.7}
+@media(max-width:720px){header{padding:14px 5%;align-items:flex-start;gap:12px;flex-direction:column}nav{gap:14px;flex-wrap:wrap;font-size:12px}.games{grid-template-columns:1fr}main{padding-top:34px}.game{padding:20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><img src="./logo.png" alt="XLMR"> XLMR ARCADE</a><nav><a href="./index.html">Home</a><a href="./airdrop.html">Community Rewards</a><a href="./community-vote.html">Community Vote</a></nav></header>
+<main>
+<div class="eyebrow">PLAY • EXPLORE • HAVE FUN</div>
+<div class="hero"><h1>XLMR ARCADE</h1><p>Two free mini-games for the XLMR community. Open a treasure chest and spin the wheel to collect virtual arcade points.</p></div>
+<div class="notice"><strong>Free demo:</strong> No payment, deposit, token, subscription or purchase is required. Points shown here are virtual demo points only; they have no monetary value and cannot be exchanged or withdrawn as XLMR. Daily limits in this preview are stored on this device and are not a secure production restriction.</div>
+<div class="stats"><div class="stat"><b id="points">0</b><span>VIRTUAL POINTS</span></div><div class="stat"><b id="plays">0 / 2</b><span>GAMES PLAYED TODAY</span></div></div>
+<div class="games">
+<section class="game"><h2>🏴‍☠️ Treasure Hunt</h2><p>Open today's free treasure chest and see how many virtual points you find.</p><div class="art" aria-hidden="true">🧰</div><button class="action" id="chestBtn">OPEN FREE CHEST</button><div class="result" id="chestResult" aria-live="polite">Your treasure is waiting…</div></section>
+<section class="game"><h2>🎡 Lucky Wheel</h2><p>Take one free spin today. The wheel awards virtual arcade points only.</p><div class="wheel-wrap"><div style="position:relative"><div class="pointer"></div><div class="wheel" id="wheel"></div></div></div><button class="action" id="wheelBtn">SPIN FOR FREE</button><div class="result" id="wheelResult" aria-live="polite">Give the wheel a spin…</div></section>
+</div>
+<section class="history"><h3>📜 Today's arcade record</h3><div id="history"><p>No games played today yet.</p></div></section>
+<div class="footer">XLMR Arcade Preview • Virtual points only • No token rewards are currently distributed through these games.<br>Game results are for entertainment and do not represent an investment, income or prize guarantee.</div>
+</main>
+<script>
+(function(){
+ const key='xlmr_arcade_demo_v1';
+ const today=new Date().toISOString().slice(0,10);
+ let state;try{state=JSON.parse(localStorage.getItem(key)||'null')}catch(e){state=null}
+ if(!state||state.date!==today)state={date:today,points:0,chest:false,wheel:false,history:[]};
+ const $=id=>document.getElementById(id);
+ function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+ function render(){
+  $('points').textContent=state.points.toLocaleString();
+  const n=(state.chest?1:0)+(state.wheel?1:0);$('plays').textContent=n+' / 2';
+  $('chestBtn').disabled=state.chest;$('wheelBtn').disabled=state.wheel;
+  if(state.chest)$('chestResult').textContent='Chest opened today. Come back tomorrow!';
+  if(state.wheel)$('wheelResult').textContent='You have used today’s free spin. Come back tomorrow!';
+  $('history').innerHTML=state.history.length?state.history.slice().reverse().map(x=>'<p>'+x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>').join(''):'<p>No games played today yet.</p>';
+ }
+ const chestPrizes=[0,25,50,75,100,150,250];
+ $('chestBtn').addEventListener('click',()=>{
+  if(state.chest)return;state.chest=true;
+  const prize=chestPrizes[Math.floor(Math.random()*chestPrizes.length)];state.points+=prize;
+  $('chestResult').textContent=prize?'You found '+prize+' virtual points!':'The chest was empty this time. Try again tomorrow!';
+  state.history.push('Treasure Hunt: '+(prize?prize+' virtual points':'empty chest'));save();
+ });
+ const wheelPrizes=[0,10,25,50,75,100,200,500];
+ $('wheelBtn').addEventListener('click',()=>{
+  if(state.wheel)return;state.wheel=true;
+  const prize=wheelPrizes[Math.floor(Math.random()*wheelPrizes.length)];
+  const turns=5+Math.floor(Math.random()*4);$('wheel').style.transform='rotate('+(turns*360+Math.floor(Math.random()*360))+'deg)';
+  $('wheelBtn').disabled=true;
+  setTimeout(()=>{$('wheelResult').textContent=prize?'You won '+prize+' virtual points!':'No points this spin. Come back tomorrow!';state.points+=prize;state.history.push('Lucky Wheel: '+(prize?prize+' virtual points':'no points'));save()},2900);
+ });
+ render();
+})();
+</script>
+</body></html>
