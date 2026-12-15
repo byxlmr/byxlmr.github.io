@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b">
+<title>XLMR | Topluluk Oylaması</title>
+<style>
+:root{--bg:#080d1b;--panel:#111c30;--cyan:#45e5df;--muted:#9aabc3}
+*{box-sizing:border-box}body{margin:0;padding:30px 16px;min-height:100vh;background:radial-gradient(circle at 15% 0,#123052 0,transparent 38%),var(--bg);font-family:Arial,sans-serif;color:#f5f8ff}
+.wrap{max-width:780px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}.top img{width:48px;height:48px}.top strong{font-size:21px;letter-spacing:2px}.top a{margin-left:auto;color:var(--cyan);font-size:14px}
+.card{padding:28px;background:#111c30ed;border:1px solid #ffffff1b;border-radius:19px;box-shadow:0 20px 60px #0005}.eyebrow{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(28px,5vw,40px);margin:12px 0}.lead,.note{color:var(--muted);line-height:1.65}.choices{display:grid;gap:12px;margin:23px 0}.choice{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid #ffffff1a;border-radius:12px;background:#0b1729;cursor:pointer;transition:.2s}.choice:has(input:checked){border-color:#45e5df;background:#102b35}.choice input{margin-top:4px;accent-color:#45e5df;width:18px;height:18px}.choice strong{display:block;margin-bottom:3px}.choice small{color:var(--muted);line-height:1.4;display:block}
+label.field{display:block;color:#dce8f7;font-size:14px;margin:20px 0 8px}input[type=text]{width:100%;padding:14px;border:1px solid #344761;border-radius:10px;background:#091426;color:#fff;font-size:15px}
+button{width:100%;border:0;border-radius:10px;padding:15px;background:linear-gradient(90deg,#45e5df,#43aaff);color:#06111e;font-size:15px;font-weight:bold;cursor:pointer;margin-top:18px}button:disabled{opacity:.55;cursor:wait}
+#message{margin-top:15px;line-height:1.5}.ok{color:#7ff0bc}.err{color:#ff9b9b}
+.results{margin-top:30px;padding-top:24px;border-top:1px solid #ffffff18}.result{margin:16px 0}.result-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.bar{height:10px;background:#26364d;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#45e5df,#43aaff);border-radius:20px;width:0}.muted{color:var(--muted);font-size:12px}
+@media(max-width:560px){.card{padding:20px}.top a{font-size:12px}}
+</style></head>
+<body><main class="wrap">
+<nav class="top"><img src="./logo.png" alt="XLMR"><strong>XLMR</strong><a href="./index.html">Ana sayfa</a></nav>
+<section class="card">
+<div class="eyebrow">✦ XLMR COMMUNITY VOICE</div>
+<h1>XLMR gelecekte en çok hangi alanda kullanılmalı?</h1>
+<p class="lead">XLMR topluluğunun görüşünü öğrenmek istiyoruz. Bir seçenek belirle ve Stellar cüzdanının herkese açık adresiyle oyunu gönder.</p>
+<form id="voteForm">
+<div class="choices">
+<label class="choice"><input type="radio" name="choice" value="transport" required><span><strong>Ulaşım</strong><small>Ulaşım hizmetlerinde indirimler veya topluluk avantajları.</small></span></label>
+<label class="choice"><input type="radio" name="choice" value="shopping"><span><strong>Alışveriş ve işletmeler</strong><small>Anlaşmalı işletmelerde ödeme veya indirim seçenekleri.</small></span></label>
+<label class="choice"><input type="radio" name="choice" value="payments"><span><strong>Ödeme ve transfer</strong><small>Stellar ağı üzerinde dijital varlık transferi ve ödeme kullanım senaryoları.</small></span></label>
+<label class="choice"><input type="radio" name="choice" value="loyalty"><span><strong>Sadakat ve ödüller</strong><small>Topluluk katılımı, puan ve sadakat programları.</small></span></label>
+<label class="choice"><input type="radio" name="choice" value="community"><span><strong>Topluluk projeleri</strong><small>Ortak projeler, etkinlikler ve topluluk katkıları.</small></span></label>
+</div>
+<label class="field" for="wallet">Stellar public wallet adresin (G...)</label>
+<input id="wallet" type="text" minlength="56" maxlength="56" pattern="G[A-Z2-7]{55}" placeholder="G ile başlayan public adres" autocomplete="off" required>
+<p class="note" style="margin-top:9px">Her Stellar cüzdanı bir kez oy kullanabilir. Yalnızca herkese açık G... adresi istenir. Secret key veya kurtarma kelimelerini kesinlikle girme.</p>
+<button id="submit" type="submit">Oyumu gönder</button><div id="message" role="status"></div>
+</form>
+<div class="results"><h2 style="font-size:20px;margin-bottom:5px">Topluluk sonuçları</h2><p class="note">Sonuçlar Supabase veritabanındaki oyların toplamıdır. Oylama gayriresmî bir topluluk anketidir; bağlayıcı yönetişim veya gelecekteki ürün taahhüdü değildir.</p><div id="results"><p class="muted">Sonuçlar yükleniyor…</p></div></div>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient("https://brqksuvxsaeqonxfkhbh.supabase.co","sb_publishable_Ijwe740P2HA4aRxtJCNaew_b0jCGrf7");
+const names={transport:"Ulaşım",shopping:"Alışveriş ve işletmeler",payments:"Ödeme ve transfer",loyalty:"Sadakat ve ödüller",community:"Topluluk projeleri"};
+const form=document.getElementById("voteForm"),button=document.getElementById("submit"),message=document.getElementById("message");
+async function loadResults(){
+ const box=document.getElementById("results");
+ const {data,error}=await db.rpc("get_xlmr_community_vote_results");
+ if(error){box.innerHTML='<p class="muted">Oylama sonuçları henüz etkin değil. Lütfen daha sonra tekrar deneyin.</p>';return;}
+ const counts=Object.fromEntries(Object.keys(names).map(k=>[k,0]));
+ (data||[]).forEach(r=>{if(Object.hasOwn(counts,r.choice))counts[r.choice]=Number(r.vote_count)});
+ const total=Object.values(counts).reduce((a,b)=>a+b,0);
+ box.innerHTML="";
+ Object.entries(names).forEach(([key,label])=>{
+  const n=counts[key],pct=total?Math.round(n/total*100):0;
+  const row=document.createElement("div");row.className="result";
+  const head=document.createElement("div");head.className="result-head";
+  const title=document.createElement("strong");title.textContent=label;
+  const number=document.createElement("span");number.textContent=n.toLocaleString("tr-TR")+" oy · "+pct+"%";
+  head.append(title,number);
+  const bar=document.createElement("div");bar.className="bar";
+  const fill=document.createElement("div");fill.className="fill";fill.style.width=pct+"%";bar.appendChild(fill);
+  row.append(head,bar);box.appendChild(row);
+ });
+ const totalText=document.createElement("p");totalText.className="muted";totalText.style.marginTop="12px";totalText.textContent="Toplam oy: "+total.toLocaleString("tr-TR");box.appendChild(totalText);
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();message.textContent="";message.className="";button.disabled=true;button.textContent="Gönderiliyor…";
+ const wallet=document.getElementById("wallet").value.trim().toUpperCase();
+ const choice=form.querySelector('input[name="choice"]:checked')?.value;
+ if(!/^G[A-Z2-7]{55}$/.test(wallet)||!choice){message.textContent="Cüzdan adresini ve bir seçeneği kontrol et.";message.className="err";button.disabled=false;button.textContent="Oyumu gönder";return;}
+ const {error}=await db.rpc("submit_xlmr_community_vote",{p_wallet_address:wallet,p_choice:choice});
+ if(error){message.textContent=error.message.includes("daha önce")?"Bu cüzdanla daha önce oy kullanılmış.":"Oy gönderilemedi: "+error.message;message.className="err";}
+ else{message.textContent="Oyun kaydedildi. Katılımın için teşekkürler!";message.className="ok";form.reset();await loadResults();}
+ button.disabled=false;button.textContent="Oyumu gönder";
+});
+loadResults();
+</script></body></html>
