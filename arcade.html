@@ -23,7 +23,7 @@
 <h1>STELLAR SHOOTER</h1>
 <p class="lead">Pilot your ship, dodge incoming asteroids and hit the targets. How many points can you score?</p>
 <div class="stats">
- <div class="stat"><b id="plays">5</b><span>GAMES LEFT TODAY</span></div>
+ <div class="stat"><b id="plays">5</b><span>UNLIMITED GAMES</span></div>
  <div class="stat"><b id="score">0</b><span>LAST SCORE</span></div>
  <div class="stat"><b id="best">0</b><span>PERSONAL BEST</span></div>
 </div>
@@ -39,9 +39,9 @@
  const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
  const $=id=>document.getElementById(id),today=new Date().toISOString().slice(0,10);
  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
- let daily=read('xlmrShooterDaily',{date:today,used:0});if(daily.date!==today)daily={date:today,used:0};
+ let daily={date:today,used:0};
  let best=Number(localStorage.getItem('xlmrShooterBest')||0),last=0,active=false,raf=0,score=0,ship={x:240,y:530},bullets=[],rocks=[],pickups=[],keys={},spawn=0,frame=0,ammo=150,maxAmmo=250,weapon=1,shotTimer=0,pickupTimer=0;
- const updateStats=()=>{$('plays').textContent=Math.max(0,5-daily.used);$('score').textContent=last;$('best').textContent=best;$('start').disabled=daily.used>=5||active;$('start').textContent=daily.used>=5?'NO GAMES LEFT TODAY':active?'GAME IN PROGRESS':'START GAME';};
+ const updateStats=()=>{$('plays').textContent='∞';$('score').textContent=last;$('best').textContent=best;$('start').disabled=active;$('start').textContent=active?'GAME IN PROGRESS':'START GAME';};
  function background(){ctx.clearRect(0,0,480,600);ctx.fillStyle='#d8faff';for(let i=0;i<55;i++){let x=(i*83)%480,y=(i*137+frame*.45)%600;ctx.globalAlpha=.25+(i%4)*.15;ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1;}
  function drawShip(){ctx.save();ctx.translate(ship.x,ship.y);ctx.fillStyle='#45e5df';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(17,18);ctx.lineTo(0,10);ctx.lineTo(-17,18);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-3,5,0,Math.PI*2);ctx.fill();ctx.restore();}
  function draw(){background();
@@ -61,7 +61,7 @@
  for(let i=pickups.length-1;i>=0;i--){let p=pickups[i];if(Math.hypot(p.x-ship.x,p.y-ship.y)<25){if(p.type==='ammo'){ammo=Math.min(maxAmmo,ammo+50);$('msg').textContent='Ammo supply collected! +50 ammo';}else{weapon=Math.min(5,weapon+1);$('msg').textContent='Weapon upgraded! Level '+weapon+'/5;}pickups.splice(i,1);}}
  if(rocks.some(r=>Math.hypot(r.x-ship.x,r.y-ship.y)<r.r+12)||frame>1800){draw();end();return;}
  draw();raf=requestAnimationFrame(loop);}
- function start(){if(active||daily.used>=5)return;daily.used++;localStorage.setItem('xlmrShooterDaily',JSON.stringify(daily));score=0;ship.x=240;bullets=[];rocks=[];pickups=[];spawn=0;frame=0;ammo=150;weapon=1;shotTimer=5;pickupTimer=0;active=true;shoot();$('msg').textContent='Auto-fire ON! Collect ammo (A) and weapon (+) bonuses.';updateStats();loop();}
+ function start(){if(active)return;score=0;ship.x=240;bullets=[];rocks=[];pickups=[];spawn=0;frame=0;ammo=150;weapon=1;shotTimer=5;pickupTimer=0;active=true;shoot();$('msg').textContent='Auto-fire ON! Collect ammo (A) and weapon (+) bonuses.';updateStats();loop();}
  $('start').addEventListener('click',start);
  function hold(id,key){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false));}
  hold('left','left');hold('right','right');
